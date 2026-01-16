@@ -6,14 +6,17 @@ class MyHandler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header('content-type', 'text/html; charset=utf-8')
         self.end_headers()
+        
+        if self.path == '/':
+            self.send_response(200)
+            message = "<h1>안녕하세요! 메인 화면입니다.</h1>"
+        elif self.path == '/login':
+            self.send_response(200)
+            message = "<h1>로그인 화면 입니다.</h1>"
+        else:
+            self.send_response(404)
+            message = "<h1>404 찾을 수 없는 페이지입니다.</h1>"
 
-        message = """<h1>안녕하세요</h1>
-        <ul>
-            <li>파이썬</li>
-            <li>서버</li>
-            <li>입니다</li>
-        </ul>
-"""     
         self.wfile.write(message.encode('utf-8'))
 
 host = 'localhost'
